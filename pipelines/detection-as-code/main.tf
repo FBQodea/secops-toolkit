@@ -57,7 +57,7 @@ resource "google_chronicle_rule" "rule" {
   project         = var.secops_project_id
   location        = var.secops_region
   instance        = var.secops_customer_id
-  deletion_policy = "FORCE"
+  deletion_policy = "DEFAULT"
   text            = local.secops_rules[each.key]
   scope           = try("${local.secops_parent}/dataAccessScopes/${each.value.scope}", null)
   depends_on = [
